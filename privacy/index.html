@@ -354,7 +354,7 @@
 <!-- usagemaster-policy:start -->
           <div class="lang-toggle" role="group" aria-label="Language"><button type="button" data-set-lang="ko" aria-pressed="true">한국어</button><span aria-hidden="true">|</span><button type="button" data-set-lang="en" aria-pressed="false">English</button></div>
           <div class="policy-lang" lang="ko" data-lang="ko">
-            <p class="policy-dates"><span>시행일 2026. 8. 21.</span><span>최종 업데이트 2026. 11. 10.</span></p>
+            <p class="policy-dates"><span>시행일 2026. 8. 21.</span><span>최종 업데이트 2026. 11. 23.</span></p>
             <p class="summary">AI 제공자의 자격 증명과 원본 사용 기록은 기기 밖으로 보내지 않습니다. 앱 개선을 위한 익명 진단(Firebase Analytics·Crashlytics)은 앱을 실행하는 동안 항상 수집하며, 랭킹 참여는 기본적으로 꺼져 있고 사용자가 켠 경우에만 관련 정보를 전송합니다. 공개 랭킹 관전은 참여하지 않아도 앱·기기 무결성 확인을 위해 서버에 접속합니다.</p>
             <p class="summary">UsageMaster는 AI 답변이나 콘텐츠를 생성하지 않고, 연결된 AI 도구의 사용량을 로컬에서 표시합니다.</p>
             <p class="summary">iPhone 앱의 무료 플랜에는 탭 막대 위에 Google AdMob 배너 광고가 하나 표시됩니다. Pro 와 체험 중에는 광고가 없습니다.</p>
@@ -384,6 +384,7 @@
               <h4>iPhone 앱과 iCloud 동기화</h4>
               <p>UsageMaster for iPhone 은 Mac 앱이 읽은 사용량을 보여 주는 동반 앱입니다. AI 서비스에 로그인하지 않고 API 키·토큰 같은 자격 증명도 다루지 않습니다.</p>
               <p>Mac 앱은 사용량 수치(사용 퍼센트·재설정 시각·일별 토큰 수·지출·잔액·모델 ID), 시간대, 표시용 강조색, Pro·체험 상태, Mac 의 이름·앱 버전, 랭킹에 참여 중이면 닉네임·순위와 공개 순위표 상위 10명(닉네임·사용량 구간·Pro 표시)을 사용자 본인의 iCloud 키-값 저장소에 저장하고, 같은 Apple Account 의 iPhone 앱이 이를 읽어 표시합니다. 이 자료는 Apple iCloud 에 보관되어 운영자의 서버로 전송되지 않으며 운영자가 접근할 수 없습니다. 토큰·API 키·이메일·파일 경로·계정 ID·프롬프트는 올리지 않고, 값은 갱신될 때마다 덮어씁니다. iCloud 에서 로그아웃하면 동기화가 멈춥니다.</p>
+              <p>랭킹에 참여 중이면 공개 순위표 상위 10명의 추정 금액(1달러 단위)도 같은 iCloud 저장소에 함께 저장합니다.</p>
               <p>iPhone 앱은 이 자료를 읽고, 자신의 기기 이름·앱 버전·마지막 확인 시각·Pro·체험 상태만 다시 기록합니다. iPhone 앱에도 위의 익명 진단(Firebase Analytics·Crashlytics)이 적용되며, 임의 식별자는 iPhone 앱 Keychain 에 보관되어 재설치 후에도 남을 수 있습니다. App Store 구매·복원은 Apple 의 StoreKit 이 처리합니다.</p>
             </section>
             <section class="policy-section">
@@ -401,6 +402,7 @@
             <section class="policy-section">
               <h4>랭킹 참여와 철회</h4>
               <p>랭킹 참여를 켜면 Firebase 익명 인증 식별자, 공개 닉네임, Pro 여부, Locale 국가·지역 코드, 일간·주간·연간 사용량 버킷, provider 별 버킷, 활동 시간 버킷, Kimi 요청 수와 제출 시각을 처리합니다. 토큰 수는 1,000 단위로 내림합니다.</p>
+              <p>provider 별 추정 금액도 함께 보냅니다. 기기 안에서 로컬 토큰 수에 공개 API 가격을 곱해 계산하고 1달러 단위로 내리며, 기간 추정 총액은 공개 순위표에 닉네임과 함께 표시됩니다.</p>
               <p>참여를 끄면 이후 제출과 식별 가능한 내 순위 조회를 중지하지만, 이미 저장된 서버 데이터가 자동으로 삭제되지는 않습니다. 서버의 닉네임·익명 인증·집계 삭제는 아래 이메일로 요청해 주세요.</p>
             </section>
             <section class="policy-section">
@@ -445,7 +447,7 @@
             </section>
           </div>
           <div class="policy-lang" lang="en" data-lang="en" hidden>
-            <p class="policy-dates"><span>Effective August 21, 2026</span><span>Last updated November 10, 2026</span></p>
+            <p class="policy-dates"><span>Effective August 21, 2026</span><span>Last updated November 23, 2026</span></p>
             <p class="summary">AI provider credentials and original usage logs are never sent off the device. Anonymous diagnostics for improving the app (Firebase Analytics and Crashlytics) are always collected while the app is running, while ranking participation is off by default and related information is sent only if the user turns it on. Even without participating, viewing the public ranking connects to the server to verify app and device integrity.</p>
             <p class="summary">UsageMaster does not generate AI responses or content; it displays usage of connected AI tools locally.</p>
             <p class="summary">The iPhone app&#x27;s free plan shows one Google AdMob banner ad above the tab bar. There are no ads with Pro or during the trial.</p>
@@ -475,6 +477,7 @@
               <h4>iPhone app and iCloud sync</h4>
               <p>UsageMaster for iPhone is a companion app that shows the usage the Mac app has read. It does not sign in to AI services and does not handle credentials such as API keys or tokens.</p>
               <p>The Mac app saves usage figures (used percentage, reset times, daily token counts, spend, balance, model IDs), the time zone, display accent colors, Pro or trial status, the Mac&#x27;s name and app version and, if the user takes part in the ranking, the nickname and rank as well as the top 10 of the public leaderboard (nicknames, usage ranges, and Pro badges) to the user&#x27;s own iCloud key-value storage, and the iPhone app signed in with the same Apple Account reads and displays them. This data is kept in Apple&#x27;s iCloud, is not sent to the operator&#x27;s servers, and cannot be accessed by the operator. Tokens, API keys, emails, file paths, account IDs, and prompts are never uploaded, and values are overwritten on each update. Syncing stops when the user signs out of iCloud.</p>
+              <p>If the user takes part in the ranking, the estimated costs (in whole dollars) of the top 10 on the public leaderboard are also saved to the same iCloud storage.</p>
               <p>The iPhone app reads this data and writes back only its own device name, app version, last-seen time, and Pro or trial status. The anonymous diagnostics above (Firebase Analytics and Crashlytics) apply to the iPhone app as well; its random identifier is kept in the iPhone app&#x27;s Keychain and may remain after reinstalling. App Store purchases and restores are handled by Apple&#x27;s StoreKit.</p>
             </section>
             <section class="policy-section">
@@ -492,6 +495,7 @@
             <section class="policy-section">
               <h4>Ranking participation and opt-out</h4>
               <p>When ranking participation is on, the anonymous Firebase authentication identifier, public nickname, Pro status, Locale country/region code, daily, weekly, and yearly usage buckets, per-provider buckets, activity-time buckets, and Kimi request count and submission time are processed. Token counts are rounded down to the nearest 1,000.</p>
+              <p>Estimated costs per provider are also sent. They are calculated on the device by multiplying local token counts by public API prices and rounded down to whole dollars, and the estimated total for the period is shown with the nickname on the public leaderboard.</p>
               <p>Turning participation off stops further submissions and lookups of your identifiable rank, but already-stored server data is not automatically deleted. Please request deletion of the nickname, anonymous authentication, and aggregated data on the server via the email below.</p>
             </section>
             <section class="policy-section">
