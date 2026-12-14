@@ -1,0 +1,39 @@
+# 로또 새 회차를 받아 lotto/data/latest.json 을 갱신한다(앱인토스 '로또 당첨' 앱). 비밀값 없음.
+name: lotto-data
+on:
+  schedule:
+    # 한국 시간 토 20:50~23:50 (번호, 당첨금, 1등 판매점이 차례로 올라온다)
+    - cron: '50 11 * * 6'
+    - cron: '5,20,40 12 * * 6'
+    - cron: '20,50 13,14 * * 6'
+    # 일 09:20, 월 09:20 (늦게 채워진 값)
+    - cron: '20 0 * * 0,1'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: lotto-data
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/lotto/fetch.mjs
+      - name: 바뀌었으면 올린다
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add lotto/data
+          git diff --cached --quiet && exit 0
+          git config user.name thingineeer
+          git config user.email dlaudwls1203@gmail.com
+          git commit -m "chore: 로또 새 회차 자료 갱신"
+          git pull --rebase origin main
+          git push
+          # Actions 토큰으로 올린 커밋은 Pages 를 다시 만들지 않아 직접 부른다
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
